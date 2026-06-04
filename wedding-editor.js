@@ -220,7 +220,7 @@ window.WeddingEditor = (function () {
     var el = $('previewLinks');
     if (!el) return;
     var p = PAGES[currentKey];
-    el.innerHTML = '<a href="' + p + '" target="_blank">Fur ' + p + '</a> · <a href="qr.html?page=' + p + '">Barcode</a>';
+    el.innerHTML = '<a href="' + p + '" target="_blank">Fur ' + p + '</a> · <a href="qr.html?page=' + p + '">QR</a>';
   }
 
   function refreshIframe() {

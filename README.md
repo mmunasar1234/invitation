@@ -14,13 +14,13 @@
 | `classic.html` | Martiqaad **Index** |
 | `naqsho2.html` | Naqsho 2 |
 | `naqsho3.html` | Naqsho 3 |
-| `qr.html` | Barcode |
+| `qr.html` | QR Code |
 
 ## Tallaabooyin
 
 1. `index.html` → `edit.html` → **Kaydi**
 2. Fur `classic.html` / naqsho2 / naqsho3
-3. `qr.html` → barcode wadaag
+3. `qr.html` → QR wadaag
 
 ## GitHub
 

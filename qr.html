@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barcode — Martiqaad Aroos</title>
+  <title>QR Code — Martiqaad Aroos</title>
   <script src="qr-lib.js"></script>
   <style>
     :root { --gold: #c9a962; --cream: #faf7f2; --dark: #2c2416; }
@@ -24,60 +24,57 @@
       border-radius: 12px;
       padding: 1.25rem 1.5rem;
       width: 100%;
-      max-width: 760px;
+      max-width: 680px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.35);
       border: 1px solid rgba(201, 169, 98, 0.35);
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 1.25rem;
-      text-align: left;
     }
-    .bc-side {
-      flex: 0 0 auto;
+    .qr-strip {
+      width: 100%;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      padding: 1rem 0.75rem;
+      margin-bottom: 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: #fff;
-      padding: 0.75rem 0.5rem;
-      border-radius: 8px;
-      border: 2px solid var(--gold);
-      min-width: 200px;
     }
-    .bc-wrap {
+    .qr-strip-inner {
       width: 100%;
-      max-width: 340px;
-      overflow: hidden;
+      max-width: 100%;
+      overflow-x: auto;
       display: flex;
       justify-content: center;
+      background: #fff;
     }
-    #bcCanvas {
+    #qrCanvas {
       display: block;
       max-width: 100%;
       height: auto;
       image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
     .scan-label {
-      margin-top: 0.45rem;
+      margin-top: 0.5rem;
       font-size: 0.58rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
     }
-    .info-side { flex: 1; min-width: 0; }
     h1 {
       font-family: Georgia, serif;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-style: italic;
       margin-bottom: 0.15rem;
+      text-align: center;
     }
     .sub {
       font-size: 0.68rem;
       color: #666;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
+      text-align: center;
     }
     .page-select {
       width: 100%;
@@ -98,7 +95,7 @@
       line-height: 1.35;
     }
     .stamp { font-size: 0.56rem; color: var(--gold); margin-bottom: 0.5rem; }
-    .btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .btns { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: center; }
     button, a.btn {
       padding: 0.5rem 0.7rem;
       font-size: 0.58rem;
@@ -112,68 +109,62 @@
     }
     .btn-primary { background: var(--gold); color: #fff; }
     .btn-secondary { background: transparent; color: var(--dark); border: 1px solid var(--gold); }
-    .hint { margin-top: 0.5rem; font-size: 0.56rem; color: #999; }
-    .nav-links { margin-top: 0.35rem; font-size: 0.56rem; }
-    .nav-links a { color: var(--gold); text-decoration: none; margin-right: 0.35rem; }
-
-    @media (max-width: 600px) {
-      .card { flex-direction: column; text-align: center; max-width: 360px; }
-      .btns { justify-content: center; }
-    }
+    .hint { margin-top: 0.5rem; font-size: 0.56rem; color: #999; text-align: center; }
+    .nav-links { margin-top: 0.35rem; font-size: 0.56rem; text-align: center; }
+    .nav-links a { color: var(--gold); text-decoration: none; margin: 0 0.35rem; }
 
     @media print {
-      @page { size: landscape; margin: 10mm; }
+      @page { size: landscape; margin: 12mm; }
       body { background: #fff; }
       .btns, .page-select, .hint, .nav-links { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #ccc; width: 100%; }
+      .card { box-shadow: none; border: 1px solid #ccc; max-width: 100%; }
+      .qr-strip { border: 1px solid #999; }
     }
   </style>
 </head>
 <body>
   <div class="card" id="printCard">
-    <div class="bc-side">
-      <div class="bc-wrap">
-        <canvas id="bcCanvas"></canvas>
+    <div class="qr-strip">
+      <div class="qr-strip-inner">
+        <canvas id="qrCanvas"></canvas>
       </div>
-      <p class="scan-label">Scan barcode</p>
+      <p class="scan-label">Scan QR — jiif</p>
     </div>
 
-    <div class="info-side">
-      <h1>Martiqaad Aroos</h1>
-      <p class="sub">Jiif — barcode fur martiqaadka</p>
+    <h1>Martiqaad Aroos</h1>
+    <p class="sub">QR code ballaaran (sida barcode jiif)</p>
 
-      <select class="page-select" id="pageSelect">
-        <option value="classic.html">Index</option>
-        <option value="naqsho2.html">Naqsho 2 — Jardiino</option>
-        <option value="naqsho3.html">Naqsho 3 — Habeen Casri</option>
-      </select>
+    <select class="page-select" id="pageSelect">
+      <option value="classic.html">Index</option>
+      <option value="naqsho2.html">Naqsho 2 — Jardiino</option>
+      <option value="naqsho3.html">Naqsho 3 — Habeen Casri</option>
+    </select>
 
-      <p class="url-box" id="urlText"></p>
-      <p class="stamp" id="stamp"></p>
+    <p class="url-box" id="urlText"></p>
+    <p class="stamp" id="stamp"></p>
 
-      <div class="btns">
-        <button type="button" class="btn-primary" id="btnNew">Barcode Cusub</button>
-        <button type="button" class="btn-secondary" id="btnCopy">Nuqul</button>
-        <button type="button" class="btn-secondary" id="btnSave">Kaydi PNG</button>
-        <button type="button" class="btn-secondary" id="btnPrint">Daabac</button>
-        <a class="btn btn-secondary" id="btnOpen" href="classic.html" target="_blank">Fur</a>
-      </div>
-
-      <p class="hint">Barcode cusub markaad furto ama gujiso &quot;Barcode Cusub&quot;</p>
-      <p class="nav-links">
-        <a href="index.html">Hub</a>
-        <a href="classic.html">Index</a>
-        <a href="naqsho2.html">Jardiino</a>
-        <a href="naqsho3.html">Habeen</a>
-      </p>
+    <div class="btns">
+      <button type="button" class="btn-primary" id="btnNew">QR Cusub</button>
+      <button type="button" class="btn-secondary" id="btnCopy">Nuqul</button>
+      <button type="button" class="btn-secondary" id="btnSave">Kaydi PNG</button>
+      <button type="button" class="btn-secondary" id="btnPrint">Daabac</button>
+      <a class="btn btn-secondary" id="btnOpen" href="classic.html" target="_blank">Fur</a>
     </div>
+
+    <p class="hint">QR jiif — camera scan. Haddii aan shaqayn, kor u qaado iftiinka ama QR Cusub.</p>
+    <p class="nav-links">
+      <a href="index.html">Hub</a>
+      <a href="classic.html">Index</a>
+      <a href="naqsho2.html">Naqsho 2</a>
+      <a href="naqsho3.html">Naqsho 3</a>
+    </p>
   </div>
 
   <canvas id="exportCanvas" hidden></canvas>
 
   <script>
     (function() {
-      var canvas = document.getElementById('bcCanvas');
+      var canvas = document.getElementById('qrCanvas');
       var exportCanvas = document.getElementById('exportCanvas');
       var urlText = document.getElementById('urlText');
       var stamp = document.getElementById('stamp');
@@ -186,18 +177,20 @@
 
       function render() {
         var page = pageSelect.value;
-        var url = WeddingBarcode.uniqueUrl(page);
+        var url = WeddingQR.uniqueUrl(page);
         lastUrl = url;
         btnOpen.href = page;
         urlText.textContent = url;
         try {
-          WeddingBarcode.draw(canvas, url, {
-            height: 64,
-            maxWidth: 340,
-            moduleWidth: 2,
-            dark: '#2c2416',
+          WeddingQR.draw(canvas, url, {
+            wide: true,
+            barHeight: 88,
+            maxWidth: 560,
+            stretch: 7,
+            margin: 4,
+            dark: '#000000',
             light: '#ffffff',
-            showText: false
+            ecLevel: 'H'
           });
           stamp.textContent = 'La sameeyay: ' + new Date().toLocaleString();
         } catch (e) {
@@ -206,7 +199,7 @@
       }
 
       function savePng() {
-        var W = 820, H = 220, pad = 28;
+        var W = 900, H = 320, pad = 32;
         exportCanvas.width = W;
         exportCanvas.height = H;
         var ctx = exportCanvas.getContext('2d');
@@ -217,20 +210,25 @@
         ctx.strokeRect(1, 1, W - 2, H - 2);
 
         var tmp = document.createElement('canvas');
-        WeddingBarcode.draw(tmp, lastUrl, { height: 80, maxWidth: 520, moduleWidth: 2, showText: true });
+        WeddingQR.draw(tmp, lastUrl, { wide: true, barHeight: 100, maxWidth: 820, stretch: 8, ecLevel: 'H' });
         var bx = (W - tmp.width) / 2;
-        ctx.drawImage(tmp, bx, 50, tmp.width, tmp.height);
+        var by = 70;
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(bx - 12, by - 12, tmp.width + 24, tmp.height + 24);
+        ctx.strokeStyle = '#ddd';
+        ctx.strokeRect(bx - 12, by - 12, tmp.width + 24, tmp.height + 24);
+        ctx.drawImage(tmp, bx, by);
 
         ctx.fillStyle = '#2c2416';
-        ctx.font = 'italic 28px Georgia, serif';
+        ctx.font = 'italic 30px Georgia, serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Martiqaad Aroos', W / 2, 36);
-        ctx.font = '9px system-ui,sans-serif';
+        ctx.fillText('Martiqaad Aroos', W / 2, 42);
+        ctx.font = '10px system-ui,sans-serif';
         ctx.fillStyle = '#c9a962';
-        ctx.fillText(stamp.textContent, W / 2, H - 14);
+        ctx.fillText(stamp.textContent, W / 2, H - 18);
 
         var a = document.createElement('a');
-        a.download = 'martiqaad-barcode-' + Date.now() + '.png';
+        a.download = 'martiqaad-qr-jiif-' + Date.now() + '.png';
         a.href = exportCanvas.toDataURL('image/png');
         a.click();
       }
