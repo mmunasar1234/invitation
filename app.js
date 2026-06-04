@@ -21,6 +21,8 @@ function initWeddingInvite() {
   const g = cfg.groom.name;
   const b = cfg.bride.name;
   const t = cfg.texts;
+  var scanParams = new URLSearchParams(window.location.search);
+  var isScanEntry = scanParams.get('scan') === '1' || scanParams.has('v');
 
   document.title = g + ' & ' + b + ' — Arooska';
 
@@ -226,6 +228,48 @@ function initWeddingInvite() {
     });
   }
 
+  function showScanData() {
+    if (!isScanEntry) return;
+    var venue = cfg.venue || {};
+    var style = document.getElementById('scan-data-style');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'scan-data-style';
+      style.textContent =
+        '#scanDataPanel{position:fixed;inset:0;z-index:10000;background:rgba(15,12,9,0.92);display:flex;align-items:center;justify-content:center;padding:1.5rem}' +
+        '#scanDataPanel .box{background:#faf7f2;color:#2c2416;max-width:360px;width:100%;padding:1.75rem;border-radius:12px;text-align:center;border:2px solid #c9a962}' +
+        '#scanDataPanel h2{font-family:Georgia,serif;font-size:1.6rem;margin-bottom:0.5rem;color:#2c2416}' +
+        '#scanDataPanel .names{font-size:1.1rem;margin:0.5rem 0;color:#c9a962}' +
+        '#scanDataPanel p{font-size:0.85rem;line-height:1.6;color:#555;margin:0.25rem 0}' +
+        '#scanDataPanel .btn-open{margin-top:1.25rem;padding:0.85rem 1.5rem;background:#c9a962;color:#fff;border:none;border-radius:4px;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;width:100%}';
+      document.head.appendChild(style);
+    }
+    var panel = document.createElement('div');
+    panel.id = 'scanDataPanel';
+    panel.innerHTML =
+      '<div class="box">' +
+      '<h2>Martiqaad Aroos</h2>' +
+      '<p class="names">' + g + ' &amp; ' + b + '</p>' +
+      '<p><strong>' + cfg.date + '</strong></p>' +
+      (venue.name ? '<p>' + venue.name + '</p>' : '') +
+      (venue.time ? '<p>' + venue.time + '</p>' : '') +
+      (venue.address ? '<p>' + venue.address + '</p>' : '') +
+      '<p style="margin-top:0.75rem">' + t.heroSub + '</p>' +
+      '<button type="button" class="btn-open" id="scanOpenBtn">Fur martiqaadka</button>' +
+      '</div>';
+    document.body.appendChild(panel);
+    document.getElementById('scanOpenBtn').onclick = function() {
+      panel.remove();
+      openInvite();
+    };
+    setTimeout(function() {
+      if (document.getElementById('scanDataPanel')) {
+        panel.remove();
+        openInvite();
+      }
+    }, 5000);
+  }
+
   var opened = false;
   function openInvite(e) {
     if (e) e.preventDefault();
@@ -265,6 +309,10 @@ function initWeddingInvite() {
 
   bindEnter(splashCard);
   bindEnter(splash);
+
+  if (isScanEntry) {
+    showScanData();
+  }
 
   if (splash) {
     splash.addEventListener('touchstart', function once() {

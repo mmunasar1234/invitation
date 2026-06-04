@@ -107,7 +107,9 @@ window.WeddingEditor = (function () {
     $('brideQuote').value = c.bride.quote || '';
     $('dateText').value = c.date || '';
     $('dateISO').value = (c.dateISO || '').slice(0, 16);
-    $('whatsapp').value = c.whatsapp || '';
+        $('whatsapp').value = c.whatsapp || '';
+        var ps = $('publicSiteUrl');
+        if (ps) ps.value = localStorage.getItem('wedding-public-url') || '';
     $('heroImage').value = c.heroImage || '';
     $('groomPhoto').value = c.groom.photo || '';
     $('bridePhoto').value = c.bride.photo || '';
@@ -199,11 +201,14 @@ window.WeddingEditor = (function () {
     var syncFull = $('syncFull') && $('syncFull').checked;
     var keys = (syncCore || syncFull) ? KEYS : [currentKey];
 
-    keys.forEach(function (k) {
-      if (k !== currentKey && (syncCore || syncFull)) applySync(data, k);
-      localStorage.setItem(storageKey(k), JSON.stringify(configs[k]));
-    });
-    setStatus('Waa la kaydiyay!', true);
+        var pub = $('publicSiteUrl');
+        if (pub && pub.value.trim()) localStorage.setItem('wedding-public-url', pub.value.trim());
+
+        keys.forEach(function (k) {
+          if (k !== currentKey && (syncCore || syncFull)) applySync(data, k);
+          localStorage.setItem(storageKey(k), JSON.stringify(configs[k]));
+        });
+        setStatus('Waa la kaydiyay!', true);
     refreshIframe();
   }
 
@@ -220,7 +225,7 @@ window.WeddingEditor = (function () {
     var el = $('previewLinks');
     if (!el) return;
     var p = PAGES[currentKey];
-    el.innerHTML = '<a href="' + p + '" target="_blank">Fur ' + p + '</a> · <a href="qr.html?page=' + p + '">QR</a>';
+    el.innerHTML = '<a href="' + p + '" target="_blank">Fur ' + p + '</a> · <a href="qr.html?page=' + p + '">Barcode</a>';
   }
 
   function refreshIframe() {

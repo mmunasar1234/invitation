@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QR Code — Martiqaad Aroos</title>
+  <title>Barcode — Martiqaad Aroos</title>
   <script src="qr-lib.js"></script>
   <style>
-    :root { --gold: #c9a962; --cream: #faf7f2; --dark: #2c2416; }
+    :root { --gold: #c9a962; --cream: #faf7f2; --dark: #2c2416; --ok: #2d6a4f; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, sans-serif;
       background: radial-gradient(ellipse at top, #3d3229 0%, var(--dark) 55%);
       min-height: 100vh;
       color: #fff;
@@ -28,72 +28,44 @@
       box-shadow: 0 20px 60px rgba(0,0,0,0.35);
       border: 1px solid rgba(201, 169, 98, 0.35);
     }
-    .qr-strip {
+    .bc-strip {
       width: 100%;
       background: #fff;
       border: 2px solid var(--gold);
       border-radius: 8px;
-      padding: 1rem 0.75rem;
+      padding: 1rem 0.5rem;
       margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      text-align: center;
     }
-    .qr-strip-inner {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      display: flex;
-      justify-content: center;
-      background: #fff;
-    }
-    #qrCanvas {
-      display: block;
+    #bcCanvas {
+      display: inline-block;
       max-width: 100%;
       height: auto;
       image-rendering: pixelated;
-      image-rendering: crisp-edges;
     }
-    .scan-label {
-      margin-top: 0.5rem;
-      font-size: 0.58rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    h1 {
-      font-family: Georgia, serif;
-      font-size: 1.5rem;
-      font-style: italic;
-      margin-bottom: 0.15rem;
-      text-align: center;
-    }
-    .sub {
-      font-size: 0.68rem;
-      color: #666;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-      text-align: center;
-    }
-    .page-select {
+    .scan-label { margin-top: 0.5rem; font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    h1 { font-family: Georgia, serif; font-size: 1.5rem; font-style: italic; text-align: center; }
+    .sub { font-size: 0.68rem; color: #666; letter-spacing: 2px; text-transform: uppercase; margin: 0.5rem 0 0.75rem; text-align: center; }
+    label { display: block; font-size: 0.65rem; color: #888; margin: 0.4rem 0 0.2rem; text-transform: uppercase; }
+    .page-select, .site-url {
       width: 100%;
       padding: 0.5rem;
       border: 1px solid var(--gold);
       border-radius: 4px;
       font-size: 0.75rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
     .url-box {
       font-size: 0.6rem;
       word-break: break-all;
       color: #888;
       background: #f5f0e8;
-      padding: 0.4rem 0.55rem;
+      padding: 0.45rem;
       border-radius: 4px;
       margin-bottom: 0.45rem;
-      line-height: 1.35;
+      line-height: 1.4;
     }
+    .ok-msg { font-size: 0.65rem; color: var(--ok); margin-bottom: 0.5rem; }
     .stamp { font-size: 0.56rem; color: var(--gold); margin-bottom: 0.5rem; }
     .btns { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: center; }
     button, a.btn {
@@ -109,54 +81,53 @@
     }
     .btn-primary { background: var(--gold); color: #fff; }
     .btn-secondary { background: transparent; color: var(--dark); border: 1px solid var(--gold); }
-    .hint { margin-top: 0.5rem; font-size: 0.56rem; color: #999; text-align: center; }
-    .nav-links { margin-top: 0.35rem; font-size: 0.56rem; text-align: center; }
-    .nav-links a { color: var(--gold); text-decoration: none; margin: 0 0.35rem; }
+    .hint { margin-top: 0.5rem; font-size: 0.56rem; color: #999; text-align: center; line-height: 1.5; }
+    .nav-links { text-align: center; font-size: 0.56rem; margin-top: 0.35rem; }
+    .nav-links a { color: var(--gold); margin: 0 0.3rem; }
 
     @media print {
-      @page { size: landscape; margin: 12mm; }
+      @page { size: landscape; margin: 10mm; }
       body { background: #fff; }
-      .btns, .page-select, .hint, .nav-links { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #ccc; max-width: 100%; }
-      .qr-strip { border: 1px solid #999; }
+      .btns, .hint, .nav-links, label.site-lbl { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="card" id="printCard">
-    <div class="qr-strip">
-      <div class="qr-strip-inner">
-        <canvas id="qrCanvas"></canvas>
-      </div>
-      <p class="scan-label">Scan QR — jiif</p>
+  <div class="card">
+    <div class="bc-strip">
+      <canvas id="bcCanvas"></canvas>
+      <p class="scan-label">Scan barcode — xogta waa la furaa</p>
     </div>
 
     <h1>Martiqaad Aroos</h1>
-    <p class="sub">QR code ballaaran (sida barcode jiif)</p>
+    <p class="sub">Barcode jiif — link dhab ah</p>
 
+    <label class="site-lbl">Link internet (muhiim scan telefoon)</label>
+    <input type="url" class="site-url" id="siteUrl" placeholder="https://magacaaga.github.io/wedding/" />
+
+    <label>Dooro martiqaad</label>
     <select class="page-select" id="pageSelect">
       <option value="classic.html">Index</option>
-      <option value="naqsho2.html">Naqsho 2 — Jardiino</option>
-      <option value="naqsho3.html">Naqsho 3 — Habeen Casri</option>
+      <option value="naqsho2.html">Naqsho 2</option>
+      <option value="naqsho3.html">Naqsho 3</option>
     </select>
 
+    <p class="ok-msg" id="scanMsg"></p>
     <p class="url-box" id="urlText"></p>
     <p class="stamp" id="stamp"></p>
 
     <div class="btns">
-      <button type="button" class="btn-primary" id="btnNew">QR Cusub</button>
-      <button type="button" class="btn-secondary" id="btnCopy">Nuqul</button>
+      <button type="button" class="btn-primary" id="btnNew">Barcode Cusub</button>
+      <button type="button" class="btn-secondary" id="btnCopy">Nuqul Link</button>
+      <button type="button" class="btn-secondary" id="btnTest">Tijaabi Link</button>
       <button type="button" class="btn-secondary" id="btnSave">Kaydi PNG</button>
       <button type="button" class="btn-secondary" id="btnPrint">Daabac</button>
-      <a class="btn btn-secondary" id="btnOpen" href="classic.html" target="_blank">Fur</a>
     </div>
 
-    <p class="hint">QR jiif — camera scan. Haddii aan shaqayn, kor u qaado iftiinka ama QR Cusub.</p>
+    <p class="hint">Geli link GitHub/netlify kadib Kaydi. Scan → telefoon wuxuu furaa martiqaadka oo muujinaya magacyada &amp; taariikhda.</p>
     <p class="nav-links">
       <a href="index.html">Hub</a>
-      <a href="classic.html">Index</a>
-      <a href="naqsho2.html">Naqsho 2</a>
-      <a href="naqsho3.html">Naqsho 3</a>
+      <a href="edit.html">Beddel</a>
     </p>
   </div>
 
@@ -164,86 +135,77 @@
 
   <script>
     (function() {
-      var canvas = document.getElementById('qrCanvas');
-      var exportCanvas = document.getElementById('exportCanvas');
+      var canvas = document.getElementById('bcCanvas');
+      var siteUrl = document.getElementById('siteUrl');
       var urlText = document.getElementById('urlText');
       var stamp = document.getElementById('stamp');
+      var scanMsg = document.getElementById('scanMsg');
       var pageSelect = document.getElementById('pageSelect');
-      var btnOpen = document.getElementById('btnOpen');
       var lastUrl = '';
+
+      var saved = localStorage.getItem('wedding-public-url');
+      if (saved) siteUrl.value = saved;
+      else siteUrl.placeholder = window.location.href.replace(/[^/]*$/, '');
 
       var pre = new URLSearchParams(location.search).get('page');
       if (pre && pageSelect.querySelector('option[value="' + pre + '"]')) pageSelect.value = pre;
 
+      function saveSite() {
+        var v = siteUrl.value.trim();
+        if (v) localStorage.setItem('wedding-public-url', v);
+      }
+
       function render() {
+        saveSite();
         var page = pageSelect.value;
-        var url = WeddingQR.uniqueUrl(page);
+        var url = WeddingBarcode.uniqueUrl(page);
         lastUrl = url;
-        btnOpen.href = page;
         urlText.textContent = url;
+        scanMsg.textContent = /^https:\/\//i.test(url) ? 'Link waa sax — scan wuu shaqayn karaa' : 'Geli https:// link internet ah';
         try {
-          WeddingQR.draw(canvas, url, {
-            wide: true,
-            barHeight: 88,
-            maxWidth: 560,
-            stretch: 7,
-            margin: 4,
-            dark: '#000000',
-            light: '#ffffff',
-            ecLevel: 'H'
-          });
+          WeddingBarcode.draw(canvas, url, { barHeight: 72, maxWidth: 600, moduleWidth: 2 });
           stamp.textContent = 'La sameeyay: ' + new Date().toLocaleString();
         } catch (e) {
           urlText.textContent = 'Khalad: ' + (e.message || e);
         }
       }
 
-      function savePng() {
-        var W = 900, H = 320, pad = 32;
-        exportCanvas.width = W;
-        exportCanvas.height = H;
-        var ctx = exportCanvas.getContext('2d');
-        ctx.fillStyle = '#faf7f2';
-        ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = '#c9a962';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(1, 1, W - 2, H - 2);
-
-        var tmp = document.createElement('canvas');
-        WeddingQR.draw(tmp, lastUrl, { wide: true, barHeight: 100, maxWidth: 820, stretch: 8, ecLevel: 'H' });
-        var bx = (W - tmp.width) / 2;
-        var by = 70;
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(bx - 12, by - 12, tmp.width + 24, tmp.height + 24);
-        ctx.strokeStyle = '#ddd';
-        ctx.strokeRect(bx - 12, by - 12, tmp.width + 24, tmp.height + 24);
-        ctx.drawImage(tmp, bx, by);
-
-        ctx.fillStyle = '#2c2416';
-        ctx.font = 'italic 30px Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Martiqaad Aroos', W / 2, 42);
-        ctx.font = '10px system-ui,sans-serif';
-        ctx.fillStyle = '#c9a962';
-        ctx.fillText(stamp.textContent, W / 2, H - 18);
-
-        var a = document.createElement('a');
-        a.download = 'martiqaad-qr-jiif-' + Date.now() + '.png';
-        a.href = exportCanvas.toDataURL('image/png');
-        a.click();
-      }
-
       document.getElementById('btnNew').onclick = render;
       document.getElementById('btnPrint').onclick = function() { window.print(); };
-      document.getElementById('btnSave').onclick = savePng;
       pageSelect.onchange = render;
+      siteUrl.onchange = render;
+
       document.getElementById('btnCopy').onclick = function() {
         if (!lastUrl) return;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(lastUrl).then(function() { stamp.textContent = 'Link la nuqulay!'; });
-        } else prompt('Nuqul:', lastUrl);
+        navigator.clipboard.writeText(lastUrl).then(function() {
+          stamp.textContent = 'Link la nuqulay!';
+        }).catch(function() { prompt('Nuqul:', lastUrl); });
       };
-      window.addEventListener('pageshow', function(e) { if (e.persisted) render(); });
+
+      document.getElementById('btnTest').onclick = function() {
+        if (lastUrl) window.open(lastUrl, '_blank');
+      };
+
+      document.getElementById('btnSave').onclick = function() {
+        var tmp = document.createElement('canvas');
+        WeddingBarcode.draw(tmp, lastUrl, { barHeight: 90, maxWidth: 800, moduleWidth: 2 });
+        var W = 900, H = 280;
+        var ex = document.getElementById('exportCanvas');
+        ex.width = W; ex.height = H;
+        var ctx = ex.getContext('2d');
+        ctx.fillStyle = '#faf7f2';
+        ctx.fillRect(0, 0, W, H);
+        ctx.drawImage(tmp, (W - tmp.width) / 2, 80);
+        ctx.fillStyle = '#2c2416';
+        ctx.font = 'italic 28px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Martiqaad Aroos', W / 2, 50);
+        var a = document.createElement('a');
+        a.download = 'barcode-' + Date.now() + '.png';
+        a.href = ex.toDataURL('image/png');
+        a.click();
+      };
+
       render();
     })();
   </script>
